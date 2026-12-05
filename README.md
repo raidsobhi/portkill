@@ -9,6 +9,14 @@ go build -o bin/portkill ./cmd/portkill     # or: make build
 ./bin/portkill 3000                         # who owns :3000? kill it? (asks first)
 ```
 
+## Demo
+
+![portkill TUI demo: browsing listening ports, with the detail panel explaining the selected Docker container](assets/tui.mp4)
+
+The same listeners are also available in a localhost-only web UI (`portkill web`), with live filtering, grouping by project, and Stop / Force kill buttons:
+
+![portkill web UI listing listening ports with their owners and Stop and Force kill buttons](assets/web.png)
+
 ## Commands
 
 | Command | What it does |
