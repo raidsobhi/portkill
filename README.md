@@ -11,7 +11,7 @@ go build -o bin/portkill ./cmd/portkill     # or: make build
 
 ## Demo
 
-![portkill TUI demo: browsing listening ports, with the detail panel explaining the selected Docker container](assets/tui.mp4)
+https://github.com/user-attachments/assets/30d977c2-6e59-4486-b509-086c654513c0
 
 The same listeners are also available in a localhost-only web UI (`portkill web`), with live filtering, grouping by project, and Stop / Force kill buttons:
 
