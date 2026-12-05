@@ -322,14 +322,6 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
 .doc tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius); }
 .doc td code { white-space: normal; }
 
-/* ── Screenshots ─────────────────────────────────────────────────────────── */
-.doc img {
-  display: block; height: auto; max-width: 100%;
-  margin: 1.4rem auto; padding: 0;
-  border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--panel); box-shadow: var(--shadow-md);
-}
-
 /* ── Feature cards & hero ────────────────────────────────────────────────── */
 .feature-grid { margin: 1.4rem 0 .5rem; }
 .feature-grid > ul {
