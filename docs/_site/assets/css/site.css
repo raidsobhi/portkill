@@ -422,8 +422,13 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
   font-size: .85rem; color: var(--dim);
 }
 .pagefoot a { text-decoration: none; font-weight: 600; }
-.pagefoot .backtop { color: var(--dim); }
-.pagefoot .backtop:hover { color: var(--accent); }
+.pagefoot .backtop {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .45rem .9rem; color: var(--ink-soft);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm); transition: color .15s, border-color .15s, transform .15s, box-shadow .15s;
+}
+.pagefoot .backtop:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-md); }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 60rem) {
