@@ -1,6 +1,7 @@
 ---
 title: The TUI
 permalink: /tui/
+description: The keyboard-first portkill TUI — keys for filtering, marking, stopping, restarting and probing listening ports.
 ---
 Run `portkill` with no arguments. The list refreshes every second, keeps your selection when it changes, and is designed to start in under 100 ms.
 

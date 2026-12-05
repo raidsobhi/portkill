@@ -1,6 +1,7 @@
 ---
 title: Install
 permalink: /install/
+description: Build portkill from source on Linux or macOS — Go only, zero dependencies, one static binary.
 ---
 portkill supports **Linux** and **macOS**. Prebuilt binaries are not published yet, so you build it from source.
 

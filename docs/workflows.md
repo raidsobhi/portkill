@@ -1,6 +1,7 @@
 ---
 title: Workflows
 permalink: /workflows/
+description: Shortest paths for common port problems — free port 3000, restart a dev server, undo a kill, or find a squatter.
 ---
 Common situations, and the shortest path through each.
 

@@ -1,6 +1,7 @@
 ---
 title: Safety model
 permalink: /safety/
+description: What portkill will and will not kill — protected processes, PID 1, other users' processes, and recycled-PID checks.
 ---
 portkill is built so that a mistaken keypress costs as little as possible.
 

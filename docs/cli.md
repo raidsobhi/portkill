@@ -1,6 +1,7 @@
 ---
 title: Command reference
 permalink: /cli/
+description: Every portkill command and flag — find, stop, restart and inspect whatever owns a port, with exit codes and JSON output.
 ---
 ## Find and stop
 

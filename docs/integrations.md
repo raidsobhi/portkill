@@ -1,6 +1,7 @@
 ---
 title: Web UI and API
 permalink: /integrations/
+description: The localhost-only web UI, JSON output, and the read-only daemon Unix-socket API for editors and launchers.
 ---
 ## Web UI
 

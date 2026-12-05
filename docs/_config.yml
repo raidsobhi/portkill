@@ -3,8 +3,22 @@ description: Find what owns a port, understand why, and stop it safely.
 url: "https://raidsobhi.github.io"
 baseurl: "/portkill"
 repo: "https://github.com/raidsobhi/portkill"
+lang: en
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/img/social-preview.png
+        width: 1200
+        height: 630
+        alt: "portkill — find what owns a port, understand why, and stop it safely"
 markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+plugins:
+  - jekyll-default-layout
+  - jekyll-seo-tag
+  - jekyll-sitemap
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]

@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting
 permalink: /troubleshooting/
+description: Fix rows that say (unknown), permission errors on Linux and macOS, and ports held by Docker or Windows under WSL.
 ---
 ## A row says "(unknown)" or "owner hidden"
 

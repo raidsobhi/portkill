@@ -1,6 +1,7 @@
 ---
 title: Configuration
 permalink: /config/
+description: Reserve ports per repo in .portkill.toml, and set a protect list, theme and defaults in ~/.config/portkill/config.toml.
 ---
 portkill reads two optional files. Both use a small subset of TOML: `[sections]`, strings, integers, booleans, lists of strings and `#` comments.
 
