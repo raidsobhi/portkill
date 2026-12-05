@@ -1,0 +1,13 @@
+# Copy to .portkill.toml at the root of your repo.
+# `portkill check` compares these ports with what is really listening,
+# `portkill up` starts the [cmd] entries (PORT is set for each), and the TUI
+# flags any process outside this repo that sits on a reserved port.
+
+[ports]
+web = 3000
+api = 4000
+db  = 5432
+
+[cmd]
+web = "cd apps/web && npm run dev"
+api = "cd apps/api && npm run start:dev"

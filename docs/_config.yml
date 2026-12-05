@@ -1,0 +1,10 @@
+title: portkill
+description: Find what owns a port, understand why, and stop it safely.
+url: "https://raidsobhi.github.io"
+baseurl: "/portkill"
+repo: "https://github.com/raidsobhi/portkill"
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

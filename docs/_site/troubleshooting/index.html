@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | portkill</title>
+<meta name="description" content="Find what owns a port, understand why, and stop it safely.">
+<meta name="theme-color" content="#0f7490" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b171d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="/troubleshooting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="portkill">
+<meta property="og:title" content="Troubleshooting">
+<meta property="og:description" content="Find what owns a port, understand why, and stop it safely.">
+<meta property="og:url" content="/troubleshooting/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Troubleshooting">
+<meta name="twitter:description" content="Find what owns a port, understand why, and stop it safely.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5c8a'/%3E%3Cpath d='M4 8h8M9 5l3 3-3 3' stroke='%23f0b34a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('portkill-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <button class="icon-btn menu" type="button" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">:</span><span>portkill</span></a>
+  <div class="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off" aria-label="Search the docs" data-index="/search.json">
+    <kbd class="hint" aria-hidden="true">/</kbd>
+    <ul id="hits" hidden></ul>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2z"/></svg>
+  </button>
+  <a class="gh" href="https://github.com/YOUR-USER/portkill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</header>
+<div class="shell">
+  <nav class="side" id="sidenav" aria-label="Documentation">
+    
+    <p class="grp">Start</p>
+    <ul>
+      
+      <li><a href="/">Overview</a></li>
+      
+      <li><a href="/install/">Install</a></li>
+      
+      <li><a href="/workflows/">Workflows</a></li>
+      
+    </ul>
+    
+    <p class="grp">Use it</p>
+    <ul>
+      
+      <li><a href="/tui/">The TUI</a></li>
+      
+      <li><a href="/cli/">Command reference</a></li>
+      
+      <li><a href="/config/">Configuration</a></li>
+      
+    </ul>
+    
+    <p class="grp">Trust it</p>
+    <ul>
+      
+      <li><a href="/safety/">Safety model</a></li>
+      
+    </ul>
+    
+    <p class="grp">Extend it</p>
+    <ul>
+      
+      <li><a href="/integrations/">Web UI and API</a></li>
+      
+    </ul>
+    
+    <p class="grp">Help</p>
+    <ul>
+      
+      <li><a href="/troubleshooting/" aria-current="page">Troubleshooting</a></li>
+      
+      <li><a href="/contributing/">Contributing</a></li>
+      
+    </ul>
+    
+  </nav>
+  <main id="main" class="doc">
+    <article>
+      <h1>Troubleshooting</h1>
+      <h2 id="a-row-says-unknown-or-owner-hidden">A row says “(unknown)” or “owner hidden”</h2>
+
+<p>You do not have permission to inspect that process. On Linux portkill walks <code class="language-plaintext highlighter-rouge">/proc/*/fd</code>, which only works for your own processes unless you are root. On macOS <code class="language-plaintext highlighter-rouge">lsof</code> has the same limit. Run with <code class="language-plaintext highlighter-rouge">sudo</code> to see them. Unknown rows can never be killed by an unprivileged portkill.</p>
+
+<h2 id="portkill-needs-an-interactive-terminal">“portkill needs an interactive terminal”</h2>
+
+<p>The TUI uses <code class="language-plaintext highlighter-rouge">stty</code>, so stdin must be a terminal. In scripts use <code class="language-plaintext highlighter-rouge">portkill ls --json</code> or <code class="language-plaintext highlighter-rouge">portkill 3000 -y</code>.</p>
+
+<h2 id="copy-y-does-nothing">Copy (<code class="language-plaintext highlighter-rouge">y</code>) does nothing</h2>
+
+<p>Your terminal may not support OSC 52, or has it disabled. In tmux add <code class="language-plaintext highlighter-rouge">set -g set-clipboard on</code>.</p>
+
+<h2 id="restart-relaunched-something-different">Restart relaunched something different</h2>
+
+<p>portkill guesses the launch command from the process and its ancestors. Check what it will run first with <code class="language-plaintext highlighter-rouge">portkill why PORT</code> or <code class="language-plaintext highlighter-rouge">portkill PORT --dry-run</code>. The environment and terminal are not preserved. Output goes to <code class="language-plaintext highlighter-rouge">~/.cache/portkill/restart-PORT.log</code>.</p>
+
+<h2 id="a-killed-service-came-back">A killed service came back</h2>
+
+<p>Something supervises it (systemd, Docker restart policy, nodemon, a process manager). <code class="language-plaintext highlighter-rouge">portkill why</code> names the systemd unit when it can find one. Stop the supervisor instead.</p>
+
+<h2 id="docker-port-says-refusing-to-kill">Docker port says “refusing to kill”</h2>
+
+<p>Intentional: stopping <code class="language-plaintext highlighter-rouge">docker-proxy</code> does not stop the container. Use the command shown, or <kbd>D</kbd> in the TUI.</p>
+
+<h2 id="wsl-port-is-free-but-my-server-cannot-bind">WSL: port is free but my server cannot bind</h2>
+
+<p>Another program on the Windows side may hold it. portkill reports this (exit code 4) and prints the <code class="language-plaintext highlighter-rouge">taskkill.exe</code> command.</p>
+
+<h2 id="portkill-run-output-looks-different"><code class="language-plaintext highlighter-rouge">portkill run</code> output looks different</h2>
+
+<p><code class="language-plaintext highlighter-rouge">run</code> pipes the child’s output so it can watch for “address already in use”. Programs that check for a terminal may drop colours or interactivity. Use <code class="language-plaintext highlighter-rouge">--no-catch</code>.</p>
+
+<h2 id="known-limits">Known limits</h2>
+
+<ul>
+  <li>Windows is not supported.</li>
+  <li>CPU usage and idle time are Linux-only and are measured only while the TUI or daemon is running.</li>
+  <li>Uptime assumes a 100 Hz kernel clock, which is true on nearly all Linux systems.</li>
+  <li>Framework detection is based on command-line text and can be wrong. Treat it as a hint.</li>
+</ul>
+
+    </article>
+    <footer class="pagefoot">
+      <a href="https://github.com/YOUR-USER/portkill/edit/main/docs/troubleshooting.md">Edit this page on GitHub</a>
+      <a class="backtop" href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul id="toc-list"></ul>
+  </aside>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

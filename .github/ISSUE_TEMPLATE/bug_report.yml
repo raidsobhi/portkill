@@ -1,0 +1,60 @@
+name: Bug report
+description: Something portkill does wrong, or does not do at all
+title: "[bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Please do not paste command lines containing tokens or passwords.
+  - type: input
+    id: version
+    attributes:
+      label: portkill version
+      description: Output of `portkill version`, the release tag, or the commit you built.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux
+        - macOS
+        - WSL
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Command or TUI keys, starting from a known port state.
+      placeholder: |
+        1. Start a listener on :3000
+        2. Run `portkill 3000`
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Terminal output, redacted if it contains secrets.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched for an existing report of this bug.
+          required: true
+        - label: I checked the [safety model](https://github.com/raidsobhi/portkill/blob/main/docs/safety.md); this is not a refusal by design.
+          required: false

@@ -1,0 +1,94 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# A merge to main should produce at most one release.
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Decide next version
+        id: version
+        run: |
+          last=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.1.0")
+          range="$last..HEAD"
+          if ! git rev-parse -q --verify "refs/tags/$last" >/dev/null; then
+            range="HEAD"   # no tag yet: look at the whole history
+          fi
+          commits=$(git log --format=%B "$range")
+
+          # Conventional commits: "!" or BREAKING CHANGE wins, then feat, then fix.
+          if printf '%s\n' "$commits" | grep -qE '^(BREAKING CHANGE|BREAKING-CHANGE):|^[A-Za-z]+(\([^)]*\))?!:'; then
+            bump=major
+          elif printf '%s\n' "$commits" | grep -qE '^feat(\([^)]*\))?:'; then
+            bump=minor
+          elif printf '%s\n' "$commits" | grep -qE '^fix(\([^)]*\))?:'; then
+            bump=patch
+          else
+            bump=none
+          fi
+          echo "last=$last range=$range bump=$bump"
+          [ "$bump" != "none" ] || exit 0
+
+          IFS=. read -r major minor patch <<< "${last#v}"
+          case "$bump" in
+            major) next="$((major + 1)).0.0" ;;
+            minor) next="$major.$((minor + 1)).0" ;;
+            patch) next="$major.$minor.$((patch + 1))" ;;
+          esac
+          if git rev-parse -q --verify "refs/tags/v$next" >/dev/null; then
+            echo "v$next already exists; nothing to do"
+            exit 0
+          fi
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push tag
+        if: steps.version.outputs.version != ''
+        run: |
+          tag="v${{ steps.version.outputs.version }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "$tag"
+          git push origin "$tag"
+
+      - name: Build binaries
+        if: steps.version.outputs.version != ''
+        run: |
+          mkdir -p dist
+          version="${{ steps.version.outputs.version }}"
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
+            goos=${target%/*}
+            goarch=${target#*/}
+            out="dist/portkill_${goos}_${goarch}"
+            echo "building $out ($version)"
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
+              go build -trimpath -ldflags "-s -w -X main.version=$version" \
+              -o "$out" ./cmd/portkill
+          done
+
+      - name: Create checksums
+        if: steps.version.outputs.version != ''
+        run: cd dist && sha256sum portkill_* > SHA256SUMS
+
+      - name: Publish release
+        if: steps.version.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "v${{ steps.version.outputs.version }}" dist/* --generate-notes --verify-tag

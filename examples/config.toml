@@ -1,0 +1,18 @@
+# Copy to ~/.config/portkill/config.toml
+
+[safe]
+# Names, frameworks or :ports that must never be killed.
+protect = ["postgres", ":5432", "my-local-db"]
+
+[tui]
+theme = "violet"     # dark | light | mono | any [theme.NAME] below
+sort  = "uptime"     # port | pid | name | uptime | mem
+group = true
+
+[theme.violet]       # 256-color numbers
+accent = 141
+dev    = 214
+ok     = 114
+bad    = 203
+warn   = 221
+selBg  = 236

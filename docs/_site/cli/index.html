@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command reference | portkill</title>
+<meta name="description" content="Find what owns a port, understand why, and stop it safely.">
+<meta name="theme-color" content="#0f7490" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b171d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="/cli/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="portkill">
+<meta property="og:title" content="Command reference">
+<meta property="og:description" content="Find what owns a port, understand why, and stop it safely.">
+<meta property="og:url" content="/cli/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Command reference">
+<meta name="twitter:description" content="Find what owns a port, understand why, and stop it safely.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5c8a'/%3E%3Cpath d='M4 8h8M9 5l3 3-3 3' stroke='%23f0b34a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('portkill-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <button class="icon-btn menu" type="button" aria-label="Open navigation" aria-controls="sidenav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">:</span><span>portkill</span></a>
+  <div class="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off" aria-label="Search the docs" data-index="/search.json">
+    <kbd class="hint" aria-hidden="true">/</kbd>
+    <ul id="hits" hidden></ul>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2z"/></svg>
+  </button>
+  <a class="gh" href="https://github.com/YOUR-USER/portkill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</header>
+<div class="shell">
+  <nav class="side" id="sidenav" aria-label="Documentation">
+    
+    <p class="grp">Start</p>
+    <ul>
+      
+      <li><a href="/">Overview</a></li>
+      
+      <li><a href="/install/">Install</a></li>
+      
+      <li><a href="/workflows/">Workflows</a></li>
+      
+    </ul>
+    
+    <p class="grp">Use it</p>
+    <ul>
+      
+      <li><a href="/tui/">The TUI</a></li>
+      
+      <li><a href="/cli/" aria-current="page">Command reference</a></li>
+      
+      <li><a href="/config/">Configuration</a></li>
+      
+    </ul>
+    
+    <p class="grp">Trust it</p>
+    <ul>
+      
+      <li><a href="/safety/">Safety model</a></li>
+      
+    </ul>
+    
+    <p class="grp">Extend it</p>
+    <ul>
+      
+      <li><a href="/integrations/">Web UI and API</a></li>
+      
+    </ul>
+    
+    <p class="grp">Help</p>
+    <ul>
+      
+      <li><a href="/troubleshooting/">Troubleshooting</a></li>
+      
+      <li><a href="/contributing/">Contributing</a></li>
+      
+    </ul>
+    
+  </nav>
+  <main id="main" class="doc">
+    <article>
+      <h1>Command reference</h1>
+      <h2 id="find-and-stop">Find and stop</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill 3000</code></td>
+      <td>Show the owner of :3000, ask, send SIGTERM. Same as <code class="language-plaintext highlighter-rouge">portkill kill 3000</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill who 3000</code></td>
+      <td>Details only. Never kills</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill why 3000</code></td>
+      <td>Explain who started it, how, and what you can do</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill restart 3000</code></td>
+      <td>Stop it and relaunch from its original command</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill undo</code></td>
+      <td>Relaunch the most recently killed process that has a recorded command</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill ls [query]</code></td>
+      <td>List listeners as a table</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="kill-flags">Kill flags</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Flag</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">-f</code>, <code class="language-plaintext highlighter-rouge">--force</code></td>
+      <td>SIGKILL instead of SIGTERM</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">-y</code>, <code class="language-plaintext highlighter-rouge">--yes</code></td>
+      <td>Do not ask</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--escalate</code></td>
+      <td>SIGKILL if SIGTERM is ignored for 3 seconds</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--tree</code></td>
+      <td>Signal the whole process group</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--restart</code></td>
+      <td>Relaunch after stopping</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--dry-run</code></td>
+      <td>Print what would happen and do nothing</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--unsafe</code></td>
+      <td>Allow protected processes (never PID 1)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="list-flags">List flags</h3>
+
+<p><code class="language-plaintext highlighter-rouge">--json</code>, <code class="language-plaintext highlighter-rouge">--dev</code> (common dev ports), <code class="language-plaintext highlighter-rouge">--tcp</code>, <code class="language-plaintext highlighter-rouge">--udp</code>, <code class="language-plaintext highlighter-rouge">--exposed</code> (reachable from other machines). The positional query uses the same syntax as the TUI filter.</p>
+
+<h2 id="avoid-collisions">Avoid collisions</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill free [start]</code></td>
+      <td>Print the first free TCP port at or above <code class="language-plaintext highlighter-rouge">start</code> (default 3000)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill run [--free] [--start N] [--name svc] [--no-catch] -- cmd...</code></td>
+      <td>Run a command. <code class="language-plaintext highlighter-rouge">--free</code> picks a free port, <code class="language-plaintext highlighter-rouge">--name</code> uses the port reserved in <code class="language-plaintext highlighter-rouge">.portkill.toml</code>. Both set <code class="language-plaintext highlighter-rouge">$PORT</code> and replace <code class="language-plaintext highlighter-rouge">{port}</code> in the arguments. If the command fails with “address already in use”, portkill shows the owner and offers to stop it and retry</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill check</code></td>
+      <td>Compare ports reserved in <code class="language-plaintext highlighter-rouge">.portkill.toml</code> with what is listening</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill up [name...]</code></td>
+      <td>Start the <code class="language-plaintext highlighter-rouge">[cmd]</code> entries from <code class="language-plaintext highlighter-rouge">.portkill.toml</code>, each with its <code class="language-plaintext highlighter-rouge">PORT</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="inspect-and-watch">Inspect and watch</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill probe 3000</code></td>
+      <td>HTTP status, title and server header of what answers</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill open 3000</code></td>
+      <td>Open <code class="language-plaintext highlighter-rouge">http://localhost:3000</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill watch [port...] [--notify]</code></td>
+      <td>Print a line when a port is taken or freed</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill events</code></td>
+      <td>Recent events recorded by the daemon</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill history</code></td>
+      <td>The 20 most recent kills</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill daemon [--socket path] [--notify]</code></td>
+      <td>Background watcher with a read-only API (see <a href="../integrations/">Web UI and API</a>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill web [--addr 127.0.0.1:7077]</code></td>
+      <td>Local web UI</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill completion SHELL</code></td>
+      <td>Print a completion script for bash, zsh or fish</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">portkill version</code></td>
+      <td>Print the version</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="exit-codes">Exit codes</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Success, or the port was already free</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Failed, or the process is still running after the signal</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Usage error</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Refused: the process is protected, or owned by a container</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>The port is free in Linux but held by Windows (WSL)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">ls --json</code> prints an array of objects with fields such as <code class="language-plaintext highlighter-rouge">proto</code>, <code class="language-plaintext highlighter-rouge">addr</code>, <code class="language-plaintext highlighter-rouge">port</code>, <code class="language-plaintext highlighter-rouge">pid</code>, <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">cmdline</code>, <code class="language-plaintext highlighter-rouge">user</code>, <code class="language-plaintext highlighter-rouge">cwd</code>, <code class="language-plaintext highlighter-rouge">started</code>, <code class="language-plaintext highlighter-rouge">framework</code>, <code class="language-plaintext highlighter-rouge">project</code>, <code class="language-plaintext highlighter-rouge">container</code>, <code class="language-plaintext highlighter-rouge">connections</code>, <code class="language-plaintext highlighter-rouge">exposed</code> and <code class="language-plaintext highlighter-rouge">protected</code>. Optional fields such as <code class="language-plaintext highlighter-rouge">cwd</code>, <code class="language-plaintext highlighter-rouge">project</code> and <code class="language-plaintext highlighter-rouge">container</code> are omitted when empty.</p>
+
+    </article>
+    <footer class="pagefoot">
+      <a href="https://github.com/YOUR-USER/portkill/edit/main/docs/cli.md">Edit this page on GitHub</a>
+      <a class="backtop" href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ul id="toc-list"></ul>
+  </aside>
+</div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

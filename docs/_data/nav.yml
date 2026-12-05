@@ -1,0 +1,20 @@
+- title: Start
+  items:
+    - {title: Overview, url: /}
+    - {title: Install, url: /install/}
+    - {title: Workflows, url: /workflows/}
+- title: Use it
+  items:
+    - {title: The TUI, url: /tui/}
+    - {title: Command reference, url: /cli/}
+    - {title: Configuration, url: /config/}
+- title: Trust it
+  items:
+    - {title: Safety model, url: /safety/}
+- title: Extend it
+  items:
+    - {title: Web UI and API, url: /integrations/}
+- title: Help
+  items:
+    - {title: Troubleshooting, url: /troubleshooting/}
+    - {title: Contributing, url: /contributing/}

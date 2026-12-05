@@ -1,0 +1,7 @@
+source "https://rubygems.org"
+gem "github-pages", group: :jekyll_plugins   # same versions GitHub Pages uses
+gem "webrick"
+
+# Gemfile.lock keeps prism on 1.x on purpose: the 2.x native gems require
+# Ruby >= 3.3, but this site builds on Ruby 3.2 in CI and on GitHub Pages.
+# minitest (via activesupport) accepts prism >= 1.5, < 3.
