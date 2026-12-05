@@ -6,6 +6,10 @@ Run `portkill` with no arguments. The list refreshes every second, keeps your se
 
 The screen has four parts: a header (counts, sort, filters), the listener table, a detail panel for the selected row, and a footer for prompts and messages.
 
+![The portkill TUI listing listening ports with the detail panel for the selected process]({{ '/assets/img/tui.png' | relative_url }})
+
+The listener table shows the port, protocol, PID, process, user and command line. The detail panel below it explains the selection, including why a process is protected.
+
 ## Keys
 
 | Key | Action |

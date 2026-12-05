@@ -168,8 +168,8 @@ img, svg { max-width: 100%; }
   max-height: calc(100vh - 4rem); overflow: auto;
   padding: 2rem 0 3rem; scrollbar-width: thin;
 }
-.side::-webkit-scrollbar, .doc pre::-webkit-scrollbar, .doc table::-webkit-scrollbar { width: 7px; height: 7px; }
-.side::-webkit-scrollbar-thumb, .doc pre::-webkit-scrollbar-thumb, .doc table::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+.side::-webkit-scrollbar, .doc pre::-webkit-scrollbar { width: 7px; height: 7px; }
+.side::-webkit-scrollbar-thumb, .doc pre::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
 .side .grp {
   margin: 1.4rem 0 .4rem; padding-left: .7rem;
   font-size: .7rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase;
@@ -297,20 +297,38 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
 .demo b { color: #fff; font-weight: 650; }
 
 /* ── Tables ──────────────────────────────────────────────────────────────── */
+/* Keep the real table display: `display: block` turns thead/tbody into
+   anonymous tables that shrink-wrap to their content instead of filling
+   the bordered container (visible as a half-width table on wide screens). */
 .doc table {
-  display: block; width: 100%; margin: 1.3rem 0; overflow-x: auto;
+  display: table; width: 100%; table-layout: auto; margin: 1.3rem 0;
   border-collapse: separate; border-spacing: 0; font-size: .92rem;
   background: var(--panel); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
-.doc th, .doc td { text-align: left; padding: .65rem .9rem; vertical-align: top; }
+.doc th, .doc td {
+  text-align: left; padding: .65rem .9rem; vertical-align: top;
+  overflow-wrap: anywhere;
+}
 .doc thead th {
-  color: var(--ink-soft); font-weight: 700; white-space: nowrap;
+  color: var(--ink-soft); font-weight: 700;
   background: var(--panel-2); border-bottom: 1px solid var(--line);
 }
+.doc thead th:first-child { border-top-left-radius: var(--radius); }
+.doc thead th:last-child { border-top-right-radius: var(--radius); }
 .doc tbody tr + tr td { border-top: 1px solid var(--line-soft); }
 .doc tbody tr:hover td { background: light-dark(#fafdfc, #162b34); }
+.doc tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius); }
+.doc tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius); }
 .doc td code { white-space: normal; }
+
+/* ── Screenshots ─────────────────────────────────────────────────────────── */
+.doc img {
+  display: block; height: auto; max-width: 100%;
+  margin: 1.4rem auto; padding: 0;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); box-shadow: var(--shadow-md);
+}
 
 /* ── Feature cards & hero ────────────────────────────────────────────────── */
 .feature-grid { margin: 1.4rem 0 .5rem; }

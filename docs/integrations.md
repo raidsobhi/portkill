@@ -9,6 +9,8 @@ $ portkill web
 portkill web: http://127.0.0.1:7077/  (local only, ctrl-c to stop)
 ```
 
+![The portkill web UI listing listening ports with their owners and Stop and Force kill actions]({{ '/assets/img/web.png' | relative_url }})
+
 A single page with live filtering, grouping by project, a dev-ports toggle, and two-step Stop and Force kill buttons. It refreshes every 1.5 seconds and follows your light or dark setting. It refuses to bind anything except `127.0.0.1`, `localhost` or `::1`. Protected rows and container ports have disabled buttons with the reason as a tooltip.
 
 ## JSON from the CLI
