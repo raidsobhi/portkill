@@ -10,7 +10,7 @@ $ portkill web
 portkill web: http://127.0.0.1:7077/  (local only, ctrl-c to stop)
 ```
 
-A single page with live filtering, grouping by project, a dev-ports toggle, and two-step Stop and Force kill buttons. It refreshes every 1.5 seconds and follows your light or dark setting. It refuses to bind anything except `127.0.0.1`, `localhost` or `::1`. Protected rows and container ports have disabled buttons with the reason as a tooltip.
+A single page with live filtering, grouping by project, a dev-ports toggle, and two-step Stop and Force kill buttons, plus an Open button on TCP rows that opens `http://localhost:PORT` in a new tab (handy for jumping straight to a dev server; UDP rows have no URL, so no button). It refreshes every 1.5 seconds and follows your light or dark setting. It refuses to bind anything except `127.0.0.1`, `localhost` or `::1`. Protected rows and container ports have disabled kill buttons with the reason as a tooltip; Open still works for them.
 
 ## JSON from the CLI
 

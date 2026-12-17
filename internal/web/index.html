@@ -98,13 +98,15 @@ header {
 .chip input { width: .85rem; height: .85rem; margin: 0; accent-color: var(--accent); }
 .chip:hover { border-color: var(--accent); color: var(--text); }
 .chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-button {
+button, a.open {
   font: 600 12.5px/1 var(--sans); min-height: 2.35rem;
+  display: inline-flex; align-items: center;
   padding: .4rem .7rem; color: var(--text); background: var(--panel);
   border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  text-decoration: none;
   transition: background .15s, border-color .15s, color .15s, transform .15s;
 }
-button:hover:not(:disabled) { background: var(--row, var(--panel-2)); border-color: var(--accent); transform: translateY(-1px); }
+button:hover:not(:disabled), a.open:hover { background: var(--row, var(--panel-2)); border-color: var(--accent); transform: translateY(-1px); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 button.armed {
   color: #fff; background: var(--bad); border-color: var(--bad);
@@ -138,7 +140,8 @@ tbody tr:hover td { background: var(--panel-2); }
 .where { color: var(--accent); font-weight: 600; }
 .prot td:not(.act) { color: var(--dim); }
 td.act { white-space: nowrap; text-align: right; }
-td.act button + button { margin-left: .35rem; color: var(--bad); border-color: light-dark(#eed4d1, #54312f); }
+td.act > * + * { margin-left: .35rem; }
+td.act .force:not(.armed) { color: var(--bad); border-color: light-dark(#eed4d1, #54312f); }
 tr.grp td {
   padding-top: 1rem; border-top: 1px solid var(--line);
   font-weight: 700; color: var(--dim); background: var(--panel-2);
@@ -194,7 +197,7 @@ footer.bad #status { color: var(--bad); }
   tr.grp:hover td { background: var(--panel-2); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  button, .chip { transition: background .15s, border-color .15s, color .15s, transform .15s; }
+  button, a.open, .chip { transition: background .15s, border-color .15s, color .15s, transform .15s; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -266,9 +269,19 @@ function row(l) {
   const proc = el("td"); proc.append(el("strong", null, l.name || "?"), el("span", "sub", "  pid " + (l.pid || "?")), el("div", "cmd", l.cmdline || ""));
   proc.title = l.cmdline || "";
   const act = el("td", "act");
+  if (l.proto === "tcp") {
+    const url = "http://localhost:" + l.port;
+    const openLink = el("a", "open", "Open");
+    openLink.href = url;
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+    openLink.title = "Open " + url + " in a new tab";
+    openLink.setAttribute("aria-label", "Open " + (l.name || "the service") + " on port " + l.port + " in a new tab");
+    act.append(openLink);
+  }
   for (const force of [false, true]) {
     const armedNow = armed && armed.key === key(l) && armed.force === force;
-    const b = el("button", armedNow ? "armed" : "", armedNow ? (force ? "Confirm force kill" : "Confirm stop") : (force ? "Force kill" : "Stop"));
+    const b = el("button", (armedNow ? "armed " : "") + (force ? "force" : ""), armedNow ? (force ? "Confirm force kill" : "Confirm stop") : (force ? "Force kill" : "Stop"));
     b.type = "button";
     if (l.protected || l.container) {
       b.disabled = true;

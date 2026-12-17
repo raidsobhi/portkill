@@ -13,7 +13,7 @@ go build -o bin/portkill ./cmd/portkill     # or: make build
 
 https://github.com/user-attachments/assets/30d977c2-6e59-4486-b509-086c654513c0
 
-The same listeners are also available in a localhost-only web UI (`portkill web`), with live filtering, grouping by project, and Stop / Force kill buttons:
+The same listeners are also available in a localhost-only web UI (`portkill web`), with live filtering, grouping by project, and Open, Stop / Force kill buttons:
 
 ![portkill web UI listing listening ports with their owners and Stop and Force kill buttons](assets/web.png)
 
